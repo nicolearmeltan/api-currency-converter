@@ -1,0 +1,24 @@
+<div>
+  <mat-form-field>
+    <input
+      matInput
+      type="number"
+      [name]="inputField.name"
+      placeholder="0"
+      [formControl]="inputField.formControl"
+      (input)="inputChanged()"
+    />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-select
+      [(value)]="inputField.val"
+      placeholder="Select Currency"
+      (valueChange)="selectChanged()"
+    >
+      @for (option of inputField.currencyCodes; track option) {
+      <mat-option [value]="option.code">{{ `${option.country}` }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>

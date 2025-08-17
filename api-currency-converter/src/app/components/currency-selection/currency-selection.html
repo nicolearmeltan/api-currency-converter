@@ -1,0 +1,6 @@
+<app-currency-selection-field
+  *ngFor="let input of inputFields"
+  [inputField]="input"
+  (inputChange)="getConversionRate($event)"
+  (selectChange)="getConversionRate($event)"
+></app-currency-selection-field>

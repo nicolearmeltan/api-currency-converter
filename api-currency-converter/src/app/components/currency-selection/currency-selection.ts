@@ -95,7 +95,6 @@ export class CurrencySelection {
 
   //retrieve conversion rates triggers on init and dropdown change
   getConversionRate(fieldEvent: ICurrencySelectionOutput) {
-    // debugger
     const { val, source } = fieldEvent;
     this.activeCode = val;
     this.activeField = source;
@@ -109,18 +108,17 @@ export class CurrencySelection {
       return;
     };
 
-    if (localStorage.getItem(this.activeCode)) {
+    if (getLocalStorage(this.activeCode) && JSON.parse(getLocalStorage(this.activeCode)).dateRetrieved == new Date().toLocaleDateString()) {
       let items = getLocalStorage(this.activeCode);
-      this.currentRates = JSON.parse(items);
+      this.currentRates = JSON.parse(items).rates;
       this.inputUpdate(this.activeField === 'input1' ? this.input1.value : this.input2.value, this.activeField);
-      return;
+    } else {
+      this.exchangeRate.getConversionRates(val).subscribe(data => {
+        this.currentRates = data.conversion_rates;
+        setLocalStorage(data.base_code, { dateRetrieved: new Date().toLocaleDateString(), rates: data.conversion_rates });
+        this.inputUpdate(this.activeField === 'input1' ? this.input1.value : this.input2.value, this.activeField);
+      });
     }
-
-    return this.exchangeRate.getConversionRates(val).subscribe(data => {
-      this.currentRates = data.conversion_rates;
-      setLocalStorage(data.base_code, data.conversion_rates);
-      this.inputUpdate(this.activeField === 'input1' ? this.input1.value : this.input2.value, this.activeField);
-    });
   }
 
 
